@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لغاتي</title>
+<meta name="theme-color" content="#6d5dfc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5dfc'/%3E%3Cstop offset='1' stop-color='%23ff7ab6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M96 128h200a32 32 0 0 1 32 32v96a32 32 0 0 1-32 32H190l-60 48v-48H96a32 32 0 0 1-32-32v-96a32 32 0 0 1 32-32z' fill='%23fff'/%3E%3Cpath d='M216 280h200a32 32 0 0 1 32 32v96a32 32 0 0 1-32 32h-34v48l-60-48H216a32 32 0 0 1-32-32v-96a32 32 0 0 1 32-32z' fill='%23ffe08a'/%3E%3Ctext x='196' y='236' font-size='96' font-weight='700' text-anchor='middle' fill='%236d5dfc' font-family='sans-serif'%3EA%3C/text%3E%3Ctext x='316' y='392' font-size='96' font-weight='700' text-anchor='middle' fill='%23c2410c' font-family='sans-serif'%3Eع%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--hb:linear-gradient(135deg,#6d5dfc,#ff7ab6);--bg:#f4f2ff;--surf:#fff;--tx:#1f1b3a;--mut:#6b668a;--p:#6d5dfc;--p2:#ff7ab6;--bd:#e3dfff;--sh:0 8px 24px rgba(109,93,252,.15);--c1:#6d5dfc;--c2:#ff7ab6;--c3:#ffb347;--c4:#2ec4b6;--c5:#4cc9f0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--hb:linear-gradient(135deg,#2b2660,#1a1736);--bg:#13112a;--surf:#201d3f;--tx:#f1eeff;--mut:#a29cc8;--bd:#34305e;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--hb:linear-gradient(135deg,#2b2660,#1a1736);--bg:#13112a;--surf:#201d3f;--tx:#f1eeff;--mut:#a29cc8;--bd:#34305e;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--hb);color:#fff;box-shadow:var(--sh)}
+header h1{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font:700 24px "Reem Kufi",Tajawal,serif;text-align:center}
+header h1 svg{width:32px;height:32px;flex:none}
+header input{flex:1;min-width:0;background:rgba(255,255,255,.2);border:0;border-radius:12px;color:#fff;font:700 20px "Reem Kufi",Tajawal,serif;text-align:center;padding:6px}
+.ib{width:42px;height:42px;border-radius:14px;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:20px;cursor:pointer;flex:none}
+.ib.hide{visibility:hidden}
+main{max-width:720px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{border:0;border-radius:22px;padding:20px 12px;color:#fff;cursor:pointer;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:8px;min-height:130px;justify-content:center}
+.tile .l{font:700 38px "Reem Kufi",serif;opacity:.9}
+.tile .t{font:700 17px Tajawal,sans-serif}
+.tile .n{font-size:12px;opacity:.85}
+.tile input{width:100%;border:0;border-radius:10px;padding:6px;text-align:center;font:700 16px Tajawal,sans-serif;background:rgba(255,255,255,.9);color:#222}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.btn{border:1px solid var(--bd);background:var(--surf);color:var(--tx);border-radius:14px;padding:9px 14px;font:500 14px Tajawal,sans-serif;cursor:pointer}
+.btn.on{background:var(--p);color:#fff;border-color:var(--p)}
+.btn.pr{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:0}
+.btn.dg{color:#e11d48}
+.pg{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.pg .btn{min-width:42px;padding:8px 12px}
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{perspective:900px;height:130px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateX(180deg)}
+.f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--tx);background:var(--surf);box-shadow:var(--sh)}
+.f.b{transform:rotateX(180deg);background:var(--bd)!important;color:var(--tx)}
+.f .w{font:700 28px Tajawal,sans-serif;word-break:break-word}
+.f small{opacity:.8;font-size:12px;margin-top:6px}
+.f.b small{color:var(--mut)}
+.ed{border-radius:22px;padding:12px;background:var(--surf);display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh);height:130px;justify-content:center}
+.ed input{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:9px;font:500 16px Tajawal,sans-serif;width:100%}
+.hint{color:var(--mut);font-size:13px;text-align:center;margin-top:16px}
+#phone{min-height:100vh;background:var(--bg);position:relative}
+.notch{display:none}
+@media(min-width:501px){
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:24px;background:radial-gradient(circle at 30% 20%,#8b7dff 0,#3b2f8f 45%,#14102e 100%)}
+#phone{width:390px;height:min(820px,calc(100vh - 48px));min-height:0;border-radius:46px;border:11px solid #0c0a1a;box-shadow:0 0 0 2px #4a4470,0 30px 80px rgba(0,0,0,.55);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#phone::-webkit-scrollbar{display:none}
+.notch{display:block;position:sticky;top:0;height:0;z-index:20}
+.notch i{display:block;width:104px;height:24px;background:#0c0a1a;border-radius:0 0 16px 16px;margin:0 auto}
+header{padding-top:30px}
+}
+</style>
+</head>
+<body>
+<div id="phone">
+<div class="notch"><i></i></div>
+<header>
+  <button class="ib hide" id="home" aria-label="الرئيسية">🏠</button>
+  <h1 id="ttl"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fff" fill-opacity=".22"/><path d="M96 128h200a32 32 0 0 1 32 32v96a32 32 0 0 1-32 32H190l-60 48v-48H96a32 32 0 0 1-32-32v-96a32 32 0 0 1 32-32z" fill="#fff"/><path d="M216 280h200a32 32 0 0 1 32 32v96a32 32 0 0 1-32 32h-34v48l-60-48H216a32 32 0 0 1-32-32v-96a32 32 0 0 1 32-32z" fill="#ffe08a"/><text x="196" y="236" font-size="96" font-weight="700" text-anchor="middle" fill="#6d5dfc" font-family="sans-serif">A</text><text x="316" y="392" font-size="96" font-weight="700" text-anchor="middle" fill="#c2410c" font-family="sans-serif">ع</text></svg><span>لغاتي</span></h1>
+  <button class="ib" id="theme" aria-label="الوضع">🌓</button>
+</header>
+<main id="app"></main>
+</div>
+<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+<script>
+const COL=['--c1','--c2','--c3','--c4','--c5'], LET=['A','B','C','D','E'];
+const empty=()=>Array.from({length:5},()=>({w:'',m:''}));
+let D=null,view='home',si=0,pi=0,edit=false,rev=false,titlesEdit=false,delArm=false,pending=null;
+try{D=JSON.parse(localStorage.getItem('loghati'))}catch(e){}
+if(!D||!D.s)D={s:LET.map((l,i)=>({t:'القسم '+l,p:[empty()]})),theme:'auto'};
+const save=()=>{try{localStorage.setItem('loghati',JSON.stringify(D))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function applyTheme(){const r=document.documentElement;D.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',D.theme);$('#theme').textContent=D.theme==='auto'?'🌓':D.theme==='dark'?'🌙':'☀️'}
+$('#theme').onclick=()=>{D.theme={auto:'light',light:'dark',dark:'auto'}[D.theme];applyTheme();save()};
+$('#home').onclick=()=>{view='home';edit=false;titlesEdit=false;render()};
+function render(){
+  $('#home').classList.toggle('hide',view==='home');
+  const a=$('#app');
+  if(view==='home'){
+    $('#ttl').style.display='';
+    const old=$('#ttlin');if(old)old.remove();
+    a.innerHTML=`<div class="bar"><button class="btn ${titlesEdit?'on':''}" id="te">✏️ تعديل عناوين الأقسام</button></div><div class="grid">`+
+    D.s.map((s,i)=>`<div class="tile" data-i="${i}" style="background:linear-gradient(135deg,var(${COL[i]}),var(${COL[(i+1)%5]}))" role="button"><div class="l">${LET[i]}</div>${titlesEdit?`<input data-t="${i}" value="${esc(s.t)}">`:`<div class="t">${esc(s.t)}</div>`}<div class="n">${s.p.length} صفحة · ${s.p.length*5} بطاقة</div></div>`).join('')+`</div><p class="hint">اختر قسماً لبدء التعلّم · كل قسم مستقل بذاته</p>`;
+    $('#te').onclick=()=>{titlesEdit=!titlesEdit;render()};
+    a.querySelectorAll('.tile').forEach(t=>t.onclick=e=>{if(e.target.tagName==='INPUT')return;if(titlesEdit)return;si=+t.dataset.i;pi=0;view='sec';render()});
+    a.querySelectorAll('[data-t]').forEach(inp=>inp.oninput=()=>{D.s[+inp.dataset.t].t=inp.value;save()});
+    return;
+  }
+  const s=D.s[si],pg=s.p[pi],c=`var(${COL[si]})`;
+  $('#ttl').style.display='none';
+  let ti=$('#ttlin');if(!ti){ti=document.createElement('input');ti.id='ttlin';$('#ttl').after(ti);ti.oninput=()=>{D.s[si].t=ti.value;save()}}
+  ti.value=s.t;
+  a.style.setProperty('--cc',c);
+  a.innerHTML=`<div class="bar">
+    <button class="btn ${edit?'on':''}" id="be">✏️ تعديل</button>
+    <button class="btn ${rev?'on':''}" id="br">🔄 عكس الكلمات</button>
+    <button class="btn" id="bx">📤 تصدير Excel</button>
+    <button class="btn" id="bi">📥 استيراد Excel</button></div>
+    <div class="pg">${s.p.map((_,i)=>`<button class="btn ${i===pi?'pr':''}" data-p="${i}">${i+1}</button>`).join('')}<button class="btn" id="ba">＋ صفحة</button></div>
+    <div class="cards">${pg.map((k,i)=>{
+      const top=rev?k.m:k.w,bot=rev?k.w:k.m,bg='';
+      return edit?`<div class="ed"><input data-w="${i}" placeholder="الكلمة" value="${esc(k.w)}"><input data-m="${i}" placeholder="المعنى" value="${esc(k.m)}"></div>`
+      :`<div class="card" data-k="${i}"><div class="in"><div class="f" style="${bg}"><div class="w">${esc(top)||'—'}</div></div><div class="f b"><div class="w">${esc(bot)||'—'}</div><small>${rev?'الكلمة':'المعنى'}</small></div></div></div>`}).join('')}</div>
+    ${edit&&s.p.length>1?`<div class="bar" style="margin-top:14px"><button class="btn dg" id="bd">${delArm?'اضغط للتأكيد':'🗑 حذف هذه الصفحة'}</button></div>`:''}`;
+  $('#be').onclick=()=>{edit=!edit;delArm=false;render()};
+  $('#br').onclick=()=>{rev=!rev;render()};
+  $('#ba').onclick=()=>{s.p.push(empty());pi=s.p.length-1;save();render()};
+  $('#bx').onclick=exportX;
+  $('#bi').onclick=()=>$('#file').click();
+  a.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pi=+b.dataset.p;delArm=false;render()});
+  a.querySelectorAll('.card').forEach(el=>el.onclick=()=>el.classList.toggle('flip'));
+  a.querySelectorAll('[data-w]').forEach(i=>i.oninput=()=>{pg[+i.dataset.w].w=i.value;save()});
+  a.querySelectorAll('[data-m]').forEach(i=>i.oninput=()=>{pg[+i.dataset.m].m=i.value;save()});
+  const bd=$('#bd');if(bd)bd.onclick=()=>{if(!delArm){delArm=true;render();return}s.p.splice(pi,1);pi=Math.max(0,pi-1);delArm=false;save();render()};
+}
+function exportX(){
+  const s=D.s[si],rows=[['الكلمة','المعنى']];
+  s.p.forEach(p=>p.forEach(k=>{if(k.w||k.m)rows.push([k.w,k.m])}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Words');
+  XLSX.writeFile(wb,(s.t||'section')+'.xlsx');
+}
+$('#file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const wb=XLSX.read(ev.target.result,{type:'array'});
+      const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1});
+      const s=D.s[si];let words=rows.filter(r=>r&&(r[0]||r[1])).map(r=>({w:String(r[0]??''),m:String(r[1]??'')}));
+      if(words.length&&/^(الكلمة|word)$/i.test(words[0].w.trim()))words.shift();
+      let flat=s.p.flat();
+      let free=s.p.flatMap((p,a)=>p.map((k,b)=>(!k.w&&!k.m)?[a,b]:null).filter(Boolean));
+      words.forEach(x=>{
+        if(!free.length){s.p.push(empty());for(let b=0;b<5;b++)free.push([s.p.length-1,b])}
+        const [a,b]=free.shift();s.p[a][b]=x;
+      });
+      save();render();
+    }catch(err){alert('تعذّرت قراءة الملف')}
+    e.target.value='';
+  };
+  r.readAsArrayBuffer(f);
+};
+// PWA manifest (installable via browser "Add to Home Screen / Install")
+try{
+  const icon="data:image/svg+xml,"+encodeURIComponent(document.querySelector('link[rel=icon]').href.split('data:image/svg+xml,')[1]?decodeURIComponent(document.querySelector('link[rel=icon]').href.split('data:image/svg+xml,')[1]):'');
+  const m={name:'لغاتي',short_name:'لغاتي',lang:'ar',dir:'rtl',display:'standalone',start_url:location.href.split('#')[0],background_color:'#6d5dfc',theme_color:'#6d5dfc',icons:[{src:icon,sizes:'any',type:'image/svg+xml',purpose:'any'}]};
+  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+}catch(e){}
+applyTheme();render();
+</script>
+</body>
+</html>
